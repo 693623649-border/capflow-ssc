@@ -1,0 +1,33 @@
+[project]
+name = "paper5r-capflow-ssc"
+version = "0.1.0"
+description = "Paper 5R (Cybersecurity x AI): CapFlow-SSC v1.1 - Trigger-Anchored Capability-Context Graph and Semantic-Clone-Disjoint Contrastive Learning for Supply-Chain Malware Detection"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pyarrow>=17.0",
+    "scikit-learn>=1.5",
+    "tree-sitter>=0.23",
+    "tree-sitter-javascript>=0.23",
+    "tree-sitter-typescript>=0.23",
+    "tree-sitter-python>=0.23",
+    "tree-sitter-bash>=0.23",
+]
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.4",
+    "wandb>=0.18",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

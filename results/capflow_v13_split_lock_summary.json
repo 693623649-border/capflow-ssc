@@ -1,0 +1,217 @@
+{
+  "contract_version": "v1.3",
+  "generated_at_utc": "2026-12-07T19:58:09Z",
+  "elapsed_sec": 457.91,
+  "zero_gpu": true,
+  "omcbench_zero_overlap_verified": true,
+  "fold_cluster_disjoint_verified": true,
+  "max_pkgs_per_cluster_cap": 25,
+  "omcbench_stats": {
+    "total_packages": 800,
+    "by_ecosystem_label": {
+      "pypi_1": 200,
+      "npm_1": 200,
+      "pypi_0": 200,
+      "npm_0": 200
+    },
+    "total_file_records": 9729,
+    "file_labels_matched_parquet": 9653,
+    "omcbench_frozen_path": "/home/mac/projects/paper5r-capflow-ssc/processed_v13/omcbench_frozen.jsonl.gz",
+    "omcbench_frozen_bytes": 820767,
+    "omcbench_frozen_sha256": "dda34b44559d145a6a522c3a26589625f5aa4415836cc035ef04cd94fba0ed85"
+  },
+  "raw_and_purge_counts": {
+    "raw_internal_parsed": 14893,
+    "parse_errors_by_source": {
+      "npmstudy_malware": 1,
+      "zenodo_20814365": 1
+    },
+    "empty_stubs_dropped_by_source": {
+      "benign_npm_general": 84,
+      "benign_npm_hooks": 3,
+      "benign_pypi": 40,
+      "npmstudy_malware": 56,
+      "zenodo_20814365": 56
+    },
+    "zero_evidence_mal_stubs_dropped_by_source": {
+      "npmstudy_malware": 13,
+      "zenodo_20814365": 6
+    },
+    "empty_stub_rate": 0.016048,
+    "omcbench_purged_by_key": {
+      "code_file_sha256": 929,
+      "total_unique_purged": 3719,
+      "type3_ast_minhash_ge_0.70": 3394,
+      "package_name": 197
+    },
+    "omcbench_purged_by_source": {
+      "benign_npm_general": 33,
+      "benign_npm_hooks": 109,
+      "benign_pypi": 72,
+      "npmstudy_malware": 2947,
+      "zenodo_20814365": 558
+    },
+    "uncapped_clean_internal_total": 10935,
+    "cluster_cap_dropped_by_label": {
+      "ben": 214,
+      "mal": 2257
+    },
+    "clean_internal_total": 8464
+  },
+  "clean_corpus_stats": {
+    "by_source": {
+      "benign_npm_general": 1907,
+      "benign_npm_hooks": 1661,
+      "benign_pypi": 2089,
+      "npmstudy_malware": 2287,
+      "zenodo_20814365": 520
+    },
+    "by_ecosystem_label": {
+      "npm_0": 3568,
+      "pypi_0": 2089,
+      "npm_1": 2287,
+      "pypi_1": 520
+    },
+    "malicious_clusters_total": 823,
+    "benign_clusters_total": 4654,
+    "max_mal_cluster_id": "mal_00014",
+    "max_mal_cluster_count": 25,
+    "max_mal_cluster_share": 0.008906,
+    "max_ben_cluster_id": "ben_00008",
+    "max_ben_cluster_count": 25,
+    "max_ben_cluster_share": 0.004419,
+    "top10_mal_cluster_sizes": [
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25
+    ],
+    "max_nodes_per_pkg_observed": 512,
+    "npm_mal_trigger_hook_pct": 72.02,
+    "pypi_mal_trigger_hook_pct": 86.92,
+    "mal_zero_sink_count": 188,
+    "strata_counts": {
+      "ben": {
+        "is_hard_benign": 4304,
+        "is_obfuscated_or_eval_staged": 446,
+        "is_sub10kb": 2043,
+        "is_micro_sub3kb_le2files": 386,
+        "is_pkg_json_only_bash_hook": 17
+      },
+      "mal": {
+        "is_sub10kb": 2093,
+        "is_micro_sub3kb_le2files": 1567,
+        "is_obfuscated_or_eval_staged": 664,
+        "is_pkg_json_only_bash_hook": 191
+      }
+    },
+    "evasion_subtype_counts": {
+      "ben": {
+        "ev_obf_high_entropy_hex": 3242,
+        "ev_pkg_json_bash_hook": 1894,
+        "ev_cross_file_split": 3230,
+        "ev_decode_dyn_eval": 1726,
+        "ev_env_cred_exfil": 1449,
+        "ev_pypi_setup_hook": 930
+      },
+      "mal": {
+        "ev_pkg_json_bash_hook": 1647,
+        "ev_env_cred_exfil": 1387,
+        "ev_decode_dyn_eval": 1145,
+        "ev_obf_high_entropy_hex": 1783,
+        "ev_cross_file_split": 1160,
+        "ev_pypi_setup_hook": 452
+      }
+    },
+    "folds": {
+      "0": {
+        "total": 1694,
+        "malicious": 562,
+        "benign": 1132,
+        "npm_mal": 458,
+        "pypi_mal": 104,
+        "npm_mal_hooks": 371,
+        "pypi_mal_hooks": 100,
+        "npm_mal_clusters": 133,
+        "pypi_mal_clusters": 31,
+        "mal_clusters": 164,
+        "ben_clusters": 930,
+        "hard_benign": 863
+      },
+      "1": {
+        "total": 1694,
+        "malicious": 562,
+        "benign": 1132,
+        "npm_mal": 458,
+        "pypi_mal": 104,
+        "npm_mal_hooks": 311,
+        "pypi_mal_hooks": 97,
+        "npm_mal_clusters": 133,
+        "pypi_mal_clusters": 31,
+        "mal_clusters": 164,
+        "ben_clusters": 931,
+        "hard_benign": 833
+      },
+      "2": {
+        "total": 1693,
+        "malicious": 561,
+        "benign": 1132,
+        "npm_mal": 457,
+        "pypi_mal": 104,
+        "npm_mal_hooks": 351,
+        "pypi_mal_hooks": 93,
+        "npm_mal_clusters": 132,
+        "pypi_mal_clusters": 33,
+        "mal_clusters": 165,
+        "ben_clusters": 932,
+        "hard_benign": 873
+      },
+      "3": {
+        "total": 1692,
+        "malicious": 561,
+        "benign": 1131,
+        "npm_mal": 457,
+        "pypi_mal": 104,
+        "npm_mal_hooks": 281,
+        "pypi_mal_hooks": 60,
+        "npm_mal_clusters": 132,
+        "pypi_mal_clusters": 33,
+        "mal_clusters": 165,
+        "ben_clusters": 931,
+        "hard_benign": 867
+      },
+      "4": {
+        "total": 1691,
+        "malicious": 561,
+        "benign": 1130,
+        "npm_mal": 457,
+        "pypi_mal": 104,
+        "npm_mal_hooks": 333,
+        "pypi_mal_hooks": 102,
+        "npm_mal_clusters": 132,
+        "pypi_mal_clusters": 33,
+        "mal_clusters": 165,
+        "ben_clusters": 930,
+        "hard_benign": 868
+      }
+    },
+    "frozen_jsonl_path": "/home/mac/projects/paper5r-capflow-ssc/processed_v13/capflow_v13_frozen.jsonl.gz",
+    "frozen_jsonl_bytes": 2991338,
+    "frozen_jsonl_sha256": "05d4023ddc576334f5b9ec5ae85d1599988f507cc08684524f660121da687373",
+    "benign_val_files_count": 29667,
+    "benign_val_files_by_source": {
+      "benign_npm_general": 10829,
+      "benign_pypi": 18838
+    },
+    "benign_val_files_trigger_hook_pct": 2.46,
+    "benign_val_files_path": "/home/mac/projects/paper5r-capflow-ssc/processed_v13/benign_val_files_v13.jsonl.gz",
+    "benign_val_files_bytes": 1542018,
+    "benign_val_files_sha256": "939e9c6294d9c84b2ddf04670387b3156a9102ac0299465cfe80881e8444e634"
+  }
+}

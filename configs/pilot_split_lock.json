@@ -1,0 +1,76 @@
+{
+  "paper": "论文5R · CapFlow-SSC v1.3",
+  "gate1_status": "PROCEED_WITH_CAUTION",
+  "gate1_receipt": "../memory/paper5r-gate1-review.json",
+  "gate2_v11_receipt": "../memory/paper5r-gate2-prepilot-review.json",
+  "gate2_v12_receipt": "../memory/paper5r-gate2-v12-review.json",
+  "stage3_v12_seed42_receipt": "../memory/paper5r-stage3-v12-seed42-review.json",
+  "domain": "Cybersecurity x AI (Software Supply-Chain Malware Detection: npm + PyPI)",
+  "target_venues": ["IEEE TIFS", "Neurocomputing"],
+  "portfolio_non_overlap": {
+    "zero_conformal_prediction": true,
+    "disjoint_from_papers_1_to_4_5_5a_6": true,
+    "retired_c_vul_reference": "../论文5 (ObligGate-Vul STOP_MECHANISM, untouched)"
+  },
+  "cloud_isolation_b_p5r_5": {
+    "gcs_root": "gs://papers-primary-paper0528kazusa/papers/paper5r-capflow-ssc/",
+    "processed_prefix": "gs://papers-primary-paper0528kazusa/papers/paper5r-capflow-ssc/processed_v13/",
+    "outputs_prefix": "gs://papers-primary-paper0528kazusa/papers/paper5r-capflow-ssc/outputs_v13/",
+    "drive_root": "Paper-Research-Archive/papers/paper5r-capflow-ssc/",
+    "zero_raw_malware_in_git": true,
+    "mac_max_file_mb": 50
+  },
+  "data_and_dedup_contract_b_p5r_1": {
+    "primary_corpora": {
+      "npm_study_figshare_31869370": "6,420 mal (4,286 unique pkgs) + 7,288 benign npm pkgs; lock single canonical attachment_id + md5 on cloud CPU",
+      "datadog_apache2": ">12,531 npm + 1,833 PyPI pkgs",
+      "zenodo_20814365_h2glm_cc_by_4": "2,134 dedup PyPI archives",
+      "zenodo_21414060_cc_by_4_benign_only": "Use strictly for benign packages_with_all_scripts.jsonl (never duplicate satadog JSONL)"
+    },
+    "strict_external_zero_overlap_benchmark": {
+      "name": "OMCBench (BSD-2-Clause)",
+      "scale": "800 packages (400 Py + 400 JS), 25,557 file labels (680 malicious files)",
+      "purge_keys": ["package_name", "file_sha256", "type3_ast_minhash_cluster_id"],
+      "threshold_calibration": "Fold-val-locked package threshold (majority vote across folds) + benign validation single-file 1% FPR threshold (zero OOF test label leakage)"
+    },
+    "placeholder_stub_filter": "Purge empty/takedown stubs AND <500 B zero-evidence malicious takedown stubs (0 scripts, 0 sinks, 0 URLs/IPs, 0 decode/hex)",
+    "clustering_rules": {
+      "malicious": "Type-3 normalized AST 3-gram MinHash (Jaccard >= 0.70 union-find), capped <=25 pkgs/cluster",
+      "benign": "Normalized @scope/* / maintainer / repo prefix + AST MinHash (no monorepo leakage)",
+      "min_independent_test_clusters": 300,
+      "max_single_cluster_share": 0.05
+    }
+  },
+  "representation_and_shortcut_locks_b_p5r_2_3_4": {
+    "shell_hook_parsing_b_p5r_2": "Parse package.json scripts via tree-sitter-bash AND PyPI setup.py install entrypoints as TRIGGER_HOOK with import/destructured sink alias resolution + BFS hook reach across TAC-Graph, MOLOT-M3, and Cerebro",
+    "max_tac_graph_nodes_per_pkg": 512,
+    "identifier_scrubbing_b_p5r_2": "Zero package name, version string, author, file path strings, or raw variable/function names encoded",
+    "obfuscated_handling_b_p5r_3": "Retain obfuscated clusters; model TRIGGER -> DECODE_STAGE -> DYN_EVAL(entropy, len_bucket, hex_ratio, minified_flag); pair with benign bundler/WASM/polyfill hard negatives; stratify across Source-Visible, Obfuscated/Eval-Staged, <10 KB, <3 KB & <=2 files micro, size/file matched, and 6 deterministic evasion subtypes",
+    "evasion_subtypes": [
+      "ev_pkg_json_bash_hook",
+      "ev_pypi_setup_hook",
+      "ev_cross_file_split",
+      "ev_decode_dyn_eval",
+      "ev_obf_high_entropy_hex",
+      "ev_env_cred_exfil"
+    ],
+    "hard_benign_cohort_b_p5r_4": ">=1,500 benign npm+PyPI packages containing install hooks or sensitive exec/net/env/eval APIs, including matched <10 KB and <3 KB & <=2 files small benign slices"
+  },
+  "matched_arms_b_p5r_4": [
+    "arm1_shortcut_only_tabular",
+    "arm2_malguard_tac_bag_gbdt",
+    "arm3_cerebro_scrubbed",
+    "arm4_molot_m3_matched",
+    "arm5_tac_graph_no_con",
+    "arm6_capflow_ssc_full"
+  ],
+  "stop_go_no_go_gates": {
+    "min_gain_tpr_at_1pct_fpr_vs_molot_m3_and_cerebro_pp": 3.0,
+    "require_95ci_above_zero_across_5_seeds": true,
+    "require_lower_benign_capability_hook_fpr_vs_molot_m3": true,
+    "require_higher_omcbench_file_loc_f1_and_top1_vs_molot_m3": true,
+    "must_exceed_shortcut_only_on_micro_and_matched_strata": true,
+    "max_5seed_gpu_hours": 2.0,
+    "v13_single_shot_hard_stop_rule": "One-shot targeted architectural repair (B-P5R-S3-1..3 + NB-P5R-S3-V13-1) re-running Seed-42 once (~0.45 GPU-h); expand Seeds 43..46 ONLY if all 6 gates close, else STOP/pivot without further GNN iteration."
+  }
+}

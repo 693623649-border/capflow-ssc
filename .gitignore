@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+*.pt
+*.ckpt
+*.h5
+*.hdf5
+*.tgz
+*.tar.gz
+*.whl
+*_preds.json.gz

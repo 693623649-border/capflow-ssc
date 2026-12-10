@@ -1,0 +1,51 @@
+"""Paper 5R (`CapFlow-SSC v1.3`): Trigger-Anchored Capability-Context Graph & Contrastive Models."""
+
+from capflow_ssc.models import (
+    CapabilityMatchedContrastiveLoss,
+    CerebroScrubbedEncoder,
+    MOLOTM3FlatSequenceEncoder,
+    TACGraphEncoder,
+)
+from capflow_ssc.tac_graph import (
+    EDGE_TYPES,
+    FEATURE_NAMES,
+    MAX_MOLOT_FILES,
+    MAX_NODES_PER_PKG,
+    NODE_TYPES,
+    SINK_NODE_TYPES,
+    PackageSnapshot,
+    TACGraph,
+    assert_zero_omcbench_overlap,
+    build_tac_graph,
+    build_tac_graph_with_file_map,
+    cluster_type3_packages,
+    compute_type3_ast_signature,
+    extract_cerebro_scrubbed_sequence,
+    extract_flat_molot_m3_sequence,
+    extract_malguard_tac_bag_features,
+    extract_shortcut_features,
+)
+
+__all__ = [
+    "EDGE_TYPES",
+    "FEATURE_NAMES",
+    "MAX_MOLOT_FILES",
+    "MAX_NODES_PER_PKG",
+    "NODE_TYPES",
+    "SINK_NODE_TYPES",
+    "CapabilityMatchedContrastiveLoss",
+    "CerebroScrubbedEncoder",
+    "MOLOTM3FlatSequenceEncoder",
+    "PackageSnapshot",
+    "TACGraph",
+    "TACGraphEncoder",
+    "assert_zero_omcbench_overlap",
+    "build_tac_graph",
+    "build_tac_graph_with_file_map",
+    "cluster_type3_packages",
+    "compute_type3_ast_signature",
+    "extract_cerebro_scrubbed_sequence",
+    "extract_flat_molot_m3_sequence",
+    "extract_malguard_tac_bag_features",
+    "extract_shortcut_features",
+]
